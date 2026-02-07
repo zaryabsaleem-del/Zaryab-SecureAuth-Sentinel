@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Zaryab SecureAuth Sentinel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .dashboard-container { padding: 2rem; max-width: 1200px; margin: auto; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .stat-card { padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--secondary-bg); text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: bold; display: block; margin-top: 0.5rem; }
+        .table-container { background: var(--secondary-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th { text-align: left; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding: 1rem; }
+        td { padding: 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+        .badge { padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+        
+        .header-actions a { text-decoration: none; margin-left: 10px; }
+        .btn-export:hover { background-color: #38bdf8 !important; color: #0f172a !important; transition: 0.3s; }
+        .btn-clear:hover { background-color: #ef4444 !important; transition: 0.3s; }
+        
+        /* New Style for SQA Button */
+        .btn-sqa { background-color: #fbbf24; color: #000; border: 1px solid #d97706; font-weight: bold; }
+        .btn-sqa:hover { background-color: #f59e0b !important; transition: 0.3s; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div style="padding: 10px; background: #1e293b; border: 1px solid #38bdf8; color: #38bdf8; margin-bottom: 20px; text-align: center; border-radius: 5px; font-size: 0.9rem;">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <div>
+                <h2 class="brand-title" style="text-align: left; margin: 0;">ZARYAB</h2>
+                <p class="brand-subtitle" style="text-align: left; margin: 0;">SECUREAUTH SENTINEL | ADMIN PANEL</p>
+            </div>
+            
+            <div class="header-actions" style="display: flex; align-items: center;">
+                <a href="/sqa">
+                    <button class="btn-primary btn-sqa" style="width: auto; padding: 0.5rem 1rem; cursor: pointer;">🔬 SQA TESTING VIEW</button>
+                </a>
+
+                <a href="/clear-logs" onclick="return confirm('Purge all security logs?');">
+                    <button class="btn-primary btn-clear" style="width: auto; padding: 0.5rem 1rem; background-color: #450a0a; border: 1px solid #ef4444; color: white; cursor: pointer;">CLEAR THREATS</button>
+                </a>
+                <a href="/export-logs">
+                    <button class="btn-primary btn-export" style="width: auto; padding: 0.5rem 1rem; background-color: #1e293b; border: 1px solid #38bdf8; color: #ffffff; font-weight: bold; cursor: pointer;">EXPORT AUDIT</button>
+                </a>
+                <a href="/logout">
+                    <button class="btn-primary" style="width: auto; padding: 0.5rem 1.5rem; cursor: pointer;">LOGOUT</button>
+                </a>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="form-label">Total Login Attempts</span>
+                <span class="stat-value">{{ stats.attempts }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="form-label">Blocked IP Addresses</span>
+                <span class="stat-value" style="color: #ef4444;">{{ stats.blocked }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="form-label">System Integrity</span>
+                <span class="stat-value" style="color: #10b981;">{{ stats.integrity }}</span>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h3 style="margin-top: 0;">Recent Security Events</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Source IP</th>
+                        <th>Event Type</th>
+                        <th>Severity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if events %}
+                        {% for event in events %}
+                        <tr>
+                            <td>{{ event.timestamp }}</td>
+                            <td>{{ event.ip }}</td>
+                            <td>{{ event.type }}</td>
+                            <td>
+                                {% if event.severity == 'HIGH' %}
+                                    <span class="badge" style="background-color: #ef4444; color: white;">HIGH</span>
+                                {% else %}
+                                    <span class="badge" style="background-color: orange; color: black;">MEDIUM</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">No incidents recorded. System is secure.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <footer style="margin-top: 2rem; text-align: center; color: var(--text-muted); font-size: 0.8rem;">
+            Built by Zaryab | Monitoring Engine v1.0.2
+        </footer>
+    </div>
+</body>
+</html>

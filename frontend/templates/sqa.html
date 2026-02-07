@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQA White-Box Dashboard | Zaryab Sentinel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        :root { --sqa-gold: #fbbf24; --sqa-bg: #0f172a; --sqa-card: #1e293b; }
+        .sqa-container { padding: 2rem; max-width: 1200px; margin: auto; }
+        .section-title { color: var(--sqa-gold); border-bottom: 1px solid #334155; padding-bottom: 10px; margin-top: 2rem; }
+        
+        /* Analysis Input Area */
+        .analysis-box { background: var(--sqa-card); padding: 1.5rem; border-radius: 8px; border: 1px solid #475569; margin-bottom: 2rem; }
+        .code-textarea { 
+            width: 100%; height: 150px; background: #0f172a; color: #4ade80; 
+            font-family: 'Courier New', monospace; padding: 1rem; border: 1px solid #334155; 
+            border-radius: 4px; margin-bottom: 1rem; resize: none;
+        }
+
+        /* Report Styling */
+        .report-card { background: #1e293b; border-left: 5px solid var(--sqa-gold); padding: 1.5rem; margin-bottom: 2rem; }
+        .verdict-pass { color: #4ade80; font-weight: bold; }
+        .verdict-risk { color: #fbbf24; font-weight: bold; }
+        .verdict-fail { color: #f87171; font-weight: bold; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; color: #e2e8f0; }
+        th { text-align: left; padding: 12px; border-bottom: 2px solid #334155; font-size: 0.8rem; color: #94a3b8; }
+        td { padding: 12px; border-bottom: 1px solid #334155; font-size: 0.85rem; }
+        .badge { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; }
+    </style>
+</head>
+<body style="background-color: var(--sqa-bg); color: white;">
+
+    <div class="sqa-container">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <div>
+                <h1 style="color: var(--sqa-gold); margin: 0;">SQA WHITE-BOX TESTING DASHBOARD</h1>
+                <p style="color: #94a3b8; margin: 0;">Static Analysis & Internal Logic Validation</p>
+            </div>
+            <a href="/logout" class="btn-primary" style="background: #ef4444; text-decoration: none; padding: 10px 20px;">EXIT SYSTEM</a>
+        </header>
+
+        <div class="analysis-box">
+            <h3 style="margin-top: 0;">🔹 Logic Submission: Paste Code for Analysis</h3>
+            <form action="/analyze-code" method="POST">
+                <textarea name="code_input" class="code-textarea" placeholder="Paste internal Python logic here (e.g., if x > 5: loop...)"></textarea>
+                <button type="submit" class="btn-primary" style="width: auto; padding: 10px 30px;">RUN WHITE-BOX ANALYSIS</button>
+            </form>
+        </div>
+
+        {% if analysis_history %}
+        <h2 class="section-title">Latest Logic Analysis Report</h2>
+        <div class="report-card">
+            <div style="display: flex; justify-content: space-between;">
+                <h3>Verdict: <span class="verdict-{{ analysis_history[0].verdict|lower }}">{{ analysis_history[0].verdict }}</span></h3>
+                <small style="color: #94a3b8;">Generated: {{ analysis_history[0].timestamp }}</small>
+            </div>
+            <p><strong>Backend Reasoning:</strong> {{ analysis_history[0].explanation }}</p>
+            <div style="display: flex; gap: 20px; background: #0f172a; padding: 15px; border-radius: 4px;">
+                <span>Branches: <b>{{ analysis_history[0].metrics.branches }}</b></span>
+                <span>Loops: <b>{{ analysis_history[0].metrics.loops }}</b></span>
+                <span>Sequences: <b>{{ analysis_history[0].metrics.sequences }}</b></span>
+            </div>
+            <h4>Internal Path Findings:</h4>
+            <ul>
+                {% for detail in analysis_history[0].path_details %}
+                <li>{{ detail }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <h2 class="section-title">Historical Logic Reports</h2>
+        <div class="analysis-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Timestamp</th>
+                        <th>Branches</th>
+                        <th>Loops</th>
+                        <th>Verdict</th>
+                        <th>Summary</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in analysis_history %}
+                    <tr>
+                        <td>#{{ report.id }}</td>
+                        <td>{{ report.timestamp }}</td>
+                        <td>{{ report.metrics.branches }}</td>
+                        <td>{{ report.metrics.loops }}</td>
+                        <td><span class="badge verdict-{{ report.verdict|lower }}">{{ report.verdict }}</span></td>
+                        <td><small style="color: #94a3b8;">{{ report.explanation[:50] }}...</small></td>
+                    </tr>
+                    {% endfor %}
+                    {% if not analysis_history %}
+                    <tr><td colspan="6" style="text-align: center; padding: 2rem;">No analysis data found.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

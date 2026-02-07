@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Zaryab SecureAuth Sentinel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1 class="brand-title">ZARYAB</h1>
+            <p class="brand-subtitle">SECUREAUTH SENTINEL</p>
+            
+            <form id="loginForm" action="/login" method="POST">
+                <label class="form-label">System Username</label>
+                <input type="text" name="username" class="form-input" id="username" placeholder="Enter username" required>
+                
+                <label class="form-label">Security Credentials</label>
+                <input type="password" name="password" class="form-input" id="password" placeholder="Enter password" required>
+                
+                <label class="form-label" style="color: #fbbf24;">System Access Role</label>
+                <select name="role" class="form-input" style="background-color: #1e293b; color: white; cursor: pointer; margin-bottom: 1rem;" required>
+                    <option value="SOC Analyst">SOC Analyst (Security Monitoring)</option>
+                    <option value="SQA Engineer">SQA Engineer (White-Box Testing)</option>
+                </select>
+                
+                <button type="submit" class="btn-primary">AUTHORIZE ACCESS</button>
+            </form>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div id="statusMessage" style="margin-top: 1rem; text-align: center; color: #ff4d4d; font-size: 0.85rem;">
+                  {{ messages[0] }}
+                </div>
+              {% endif %}
+            {% endwith %}
+        </div>
+
+        <footer>
+            Built by Zaryab | System Monitoring Active
+        </footer>
+    </div>
+
+</body>
+</html>

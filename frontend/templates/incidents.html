@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Incidents | Zaryab SecureAuth Sentinel</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        .incident-container { padding: 2rem; max-width: 1200px; margin: auto; }
+        .incident-header { border-left: 4px solid var(--status-danger); padding-left: 1rem; margin-bottom: 2rem; }
+        .filter-bar { background: var(--secondary-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: center; border: 1px solid var(--border-color); }
+        .incident-log { background: var(--secondary-bg); border-radius: 8px; border: 1px solid var(--border-color); overflow: hidden; }
+        .log-entry { padding: 1rem; border-bottom: 1px solid var(--border-color); display: grid; grid-template-columns: 150px 150px 1fr 100px; align-items: center; }
+        .log-entry:last-child { border-bottom: none; }
+        .log-entry:hover { background: #2d3748; }
+        .severity-indicator { height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="incident-container">
+        <div class="incident-header">
+            <h2 class="brand-title" style="text-align: left; margin: 0;">ZARYAB</h2>
+            <p class="brand-subtitle" style="text-align: left; margin: 0;">SECURITY INCIDENT LOG</p>
+        </div>
+
+        <div class="filter-bar">
+            <span class="form-label" style="margin: 0;">Filter Severity:</span>
+            <select class="form-input" style="margin: 0; width: auto; padding: 5px;">
+                <option>All Incidents</option>
+                <option>High Severity</option>
+                <option>Medium Severity</option>
+            </select>
+        </div>
+
+        <div class="incident-log">
+            <div class="log-entry" style="background: var(--primary-bg); font-weight: bold; color: var(--text-muted);">
+                <span>Timestamp</span>
+                <span>IP Address</span>
+                <span>Incident Description</span>
+                <span>Action</span>
+            </div>
+            <div class="log-entry">
+                <span>14:05:22</span>
+                <span>103.44.12.1</span>
+                <span><span class="severity-indicator" style="background: var(--status-danger);"></span>Multiple SSH Auth Failures</span>
+                <span style="color: var(--status-danger);">BLOCKED</span>
+            </div>
+            <div class="log-entry">
+                <span>13:50:11</span>
+                <span>192.168.1.12</span>
+                <span><span class="severity-indicator" style="background: var(--status-warning);"></span>Unknown Device Login</span>
+                <span style="color: var(--status-warning);">FLAGGED</span>
+            </div>
+        </div>
+
+        <footer>
+            Developed and tested by Zaryab | SecureAuth Sentinel
+        </footer>
+    </div>
+
+</body>
+</html>
